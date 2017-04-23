@@ -1,6 +1,6 @@
-# Busca Sequencial `O(n)`
-
 [Link](https://aprender.ead.unb.br/mod/resource/view.php?id=48501)
+
+# Busca Sequencial `O(n)`
 
 * Percorre registro por registro em busca da chave
 
