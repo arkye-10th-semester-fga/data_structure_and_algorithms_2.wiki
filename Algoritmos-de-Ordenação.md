@@ -118,7 +118,7 @@ do
 
 ## Recursivo
 
-* Divide-se o vetor original em `n/2` baldes, sendo n o tamanho do vetor
+* Divide-se o vetor original em `n/2` baldes, sendo `n` o tamanho do vetor
 * Ordena cada balde
 * Agrupa-se cada balde menor em um balde imediatamente maior
 * Sucessivamente até existir um único balde de tamanho `n`
@@ -194,12 +194,12 @@ void heapSort(int numbers[], int array_size)
   for(i = (array_size / 2) - 1; i >= 0; i--)
   {
     siftDown(numbers, i, array_size);
-  }
 
   for(i = array_size-1; i >= 1; i--)
   {
     temp = numbers[0];
     numbers[0] = numbers[i];
+  }
     numbers[i] = temp;
     siftDown(numbers, 0, i-1);
   }
@@ -303,10 +303,45 @@ BuildHeap(A)
     Heapify(A, i)
 ```
 
-# Counting Sort
+# Counting Sort `O(n)`
 
-# Radix Sort
+* Assume que cada nó está em uma fronteira entre `1` e um valor máximo `k`
+* Consiste em determinar, para cada elemento `x`, a quantidade de elementos menores que `x`
+* Necessita de 3 vetores:
+  * `A[1..n]`: Vetor original
+  * `B[1..n]`: Mantém a saída ordenada
+  * `c[1..k]`: Armazenamento temporário
+
+```
+CountingSort(A, B, k)
+  for i <- 1 to k do
+    c[i] <- 0
+  for j <- 1 to n do
+    c[A[j]] <- c[A[j]] + 1
+  // c[i] now contains the number of elements equal to i
+  for i <- 2 to k do
+    c[i] <- c[i] + c[i-1]
+  // c[i] now contains the number of elements <= i
+  for j <- n downto 1 do
+    B[c[A[j]]] <- A[j]
+    c[A[j]] <- c[A[j]] - 1
+```
+
+# Radix Sort `O(n)`
+
+* Ordena, a partir do menor dígito significativo até o maior dígito significativo, o vetor utilizando algum algoritmo de ordenação
+
+```
+RadixSort(A, d)
+  for i <- 1 to d do
+  use a stable sort to sort A on digit i
+  // counting sort will do the job
+```
 
 ## MSD
 
+* Ordena em ordem crescente, de forma inversa
+
 ## LSD
+
+* Ordena em ordem crescente, de forma normal
